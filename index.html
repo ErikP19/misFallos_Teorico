@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Mis Fallos" />
+    <meta name="theme-color" content="#0b1322" />
+    <title>Mis Fallos · Autoescuela</title>
+    <link rel="apple-touch-icon" id="touchIcon" href="icons/icono-180.jpg" />
+    <link rel="icon" type="image/png" id="favIcon" href="icons/favicon.png" />
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body data-v="fallos">
+    <header>
+      <div class="hwrap">
+        <img class="logo" src="icons/logo.png" alt="Mis Fallos" />
+        <div class="title">
+          <h1>Mis Fallos</h1>
+          <p id="stats">Test de autoescuela</p>
+        </div>
+        <button class="cuota" id="cuota" hidden title="Cuota de Gemini"></button>
+        <button class="icon-btn" id="btnAjustes" title="Ajustes">⚙️</button>
+      </div>
+    </header>
+
+    <nav id="tabs">
+      <button data-v="fallos" class="on">
+        <span>📚</span>
+        Fallos
+      </button>
+      <button data-v="practicar">
+        <span>✍️</span>
+        Practicar
+      </button>
+      <button data-v="errores">
+        <span>📊</span>
+        Mis errores
+      </button>
+      <button data-v="juegos">
+        <span>🎮</span>
+        Juegos
+      </button>
+      <button data-v="imagenes">
+        <span>🖼️</span>
+        Imágenes
+      </button>
+      <button data-v="examen">
+        <span>📅</span>
+        Examen
+      </button>
+    </nav>
+
+    <main>
+      <section id="vFallos" class="vista">
+        <div id="hoyCard"></div>
+        <div id="bannerIA"></div>
+        <div id="bannerCopia"></div>
+        <div id="bannerArreglar"></div>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="image/*" multiple />
+          <div class="plus">+</div>
+          <div>
+            <h2>Subir fallos</h2>
+            <p>Elige una o varias capturas. Las repetidas se detectan solas y Gemini explica las nuevas.</p>
+            <p class="pc-only pastehint">
+              o arrastra aquí, o pega una captura con
+              <kbd id="kbdPegar">Ctrl</kbd>
+              +
+              <kbd>V</kbd>
+            </p>
+          </div>
+          <button type="button" class="pastebtn pc-only" id="btnPegar">📋 Pegar</button>
+        </label>
+        <div id="cola"></div>
+        <label class="impbtn">
+          📥 Insertar preguntas de otra sesión
+          <small>Elige el archivo exportado: solo se añaden las que no tienes</small>
+          <input type="file" id="importar3" accept="application/json,.json,text/plain" hidden />
+        </label>
+
+        <div class="tools">
+          <div class="search">
+            🔎
+            <input id="q" type="search" placeholder="Buscar en tus fallos…" autocomplete="off" />
+          </div>
+          <div class="chips" id="chips"></div>
+        </div>
+
+        <section id="grid"></section>
+      </section>
+      <section id="vPracticar" class="vista"></section>
+      <section id="errores" class="vista"></section>
+      <section id="vJuegos" class="vista"></section>
+      <section id="vImagenes" class="vista"></section>
+      <section id="vExamen" class="vista"></section>
+    </main>
+
+    <dialog id="dlgPasar">
+      <div class="dhead">
+        <h2>⇄ Pasar a otro dispositivo</h2>
+        <button class="icon-btn" data-pas="cerrar">✕</button>
+      </div>
+      <div class="dbody">
+        <div class="pasos">
+          <span>
+            <b>1</b>
+            Aquí: exporta
+          </span>
+          <span>
+            <b>2</b>
+            Envíate el archivo
+          </span>
+          <span>
+            <b>3</b>
+            Allí: impórtalo
+          </span>
+        </div>
+        <h3 class="ajsec">📤 Exportar desde este dispositivo</h3>
+        <p class="sub" style="margin: 0">
+          Lleva tus fallos con sus imágenes, explicaciones, chats, progreso al practicar, tests de examen y la
+          fecha del examen.
+        </p>
+        <div id="pasarExport"></div>
+        <h3 class="ajsec">📥 Importar en este dispositivo</h3>
+        <p class="sub" style="margin: 0">
+          Elige el archivo que exportaste en el otro. Antes de insertar te enseño cuáles son nuevas y cuáles
+          ya tienes: solo se añaden las nuevas, sin borrar nada.
+        </p>
+        <label class="btn big" style="text-align: center; cursor: pointer; margin-top: 0">
+          📂 Elegir archivo
+          <input type="file" id="importar2" accept="application/json,.json,text/plain" hidden />
+        </label>
+        <small class="pasnota pc-only">En el PC también puedes arrastrar el archivo encima de la app.</small>
+        <div class="help">
+          <b>📱→💻 Del iPhone al PC:</b>
+          “Enviar…” → AirDrop (Mac), correo, WhatsApp Web o Drive, y en el PC lo importas.
+          <br />
+          <b>💻→📱 Del PC al iPhone:</b>
+          descárgalo, mándatelo (correo, Drive, WhatsApp…), guárdalo en Archivos y elígelo con “Elegir
+          archivo”.
+        </div>
+      </div>
+    </dialog>
+    <dialog id="dlgImport">
+      <div class="dhead">
+        <h2>📥 Insertar preguntas</h2>
+        <button class="icon-btn" data-imp="cerrar">✕</button>
+      </div>
+      <div class="dbody" id="impBody"></div>
+    </dialog>
+    <dialog id="dlgCorr">
+      <div class="dhead">
+        <h2>✏️ ¿Cuál es la correcta?</h2>
+        <button class="icon-btn" id="corrCerrar">✕</button>
+      </div>
+      <div class="dbody">
+        <p class="sub" id="corrQ" style="margin: 0"></p>
+        <div class="popts" id="corrOpts"></div>
+        <small style="color: var(--muted); font-size: 12.5px; line-height: 1.45">
+          La app guardará esta como correcta y Gemini rehará la explicación y el pósit para esa opción (si no
+          hay cuota, se hará cuando vuelva).
+        </small>
+      </div>
+    </dialog>
+    <dialog id="dlg">
+      <div class="dhead">
+        <h2>Ajustes</h2>
+        <button class="icon-btn" id="cerrar">✕</button>
+      </div>
+      <div class="dbody">
+        <div class="field">
+          <label for="key">API key de Gemini</label>
+          <input id="key" type="password" placeholder="AIza…" autocomplete="off" />
+          <small>
+            Consíguela gratis en
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">
+              aistudio.google.com/apikey
+            </a>
+            . Solo se guarda en este dispositivo.
+          </small>
+        </div>
+        <div class="field">
+          <label for="model">Modelo</label>
+          <div class="row">
+            <select id="model"></select>
+            <button class="btn" id="cargarModelos" style="flex: none">↻</button>
+          </div>
+          <small id="modelInfo">Pulsa ↻ para cargar los modelos disponibles con tu clave.</small>
+          <div id="estadoModelos" class="estmod"></div>
+        </div>
+        <div class="field">
+          <label for="limite">Consultas de hoy</label>
+          <div class="cbar"><div id="cbarFill"></div></div>
+          <small id="cuotaInfo" style="margin: 6px 0 8px"></small>
+          <div id="limiteBox">
+            <small style="display: block; margin: 0 0 6px">Límite diario de este modelo:</small>
+            <input
+              id="limite"
+              type="number"
+              min="1"
+              max="100000"
+              inputmode="numeric"
+              placeholder="Desconocido (se averigua solo)"
+            />
+            <small>
+              Google no dice cuántas te quedan, así que la app cuenta las que gastas. Déjalo vacío y se
+              averigua solo cuando Google corte por primera vez, o pon el límite diario (RPD) que veas en AI
+              Studio → Rate limits.
+            </small>
+          </div>
+        </div>
+        <h3 class="ajsec">🔍 Segunda opinión gratis</h3>
+        <div class="field">
+          <label for="groqKey">API key de Groq (gratis, recomendada)</label>
+          <input id="groqKey" type="password" placeholder="gsk_…" autocomplete="off" />
+          <small>
+            Para el botón “🔍 Segunda opinión” de cada pregunta: otra IA distinta de Gemini revisa la
+            respuesta. Créala gratis y sin tarjeta en
+            <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>
+            . Si llegas al límite gratuito simplemente deja de responder un rato; nunca te cobra.
+          </small>
+        </div>
+        <div class="field">
+          <label for="orKey">API key de OpenRouter (gratis, opcional, de reserva)</label>
+          <input id="orKey" type="password" placeholder="sk-or-…" autocomplete="off" />
+          <small>
+            Se usa si Groq falla. Créala en
+            <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a>
+            ; solo usa sus modelos “free”. No metas saldo y no se cobra nada. Las claves solo se guardan en
+            este dispositivo.
+          </small>
+          <small id="revInfo"></small>
+        </div>
+        <button class="btn primary" id="guardar">Guardar</button>
+        <p class="ajnota">Las opciones de abajo se guardan al momento.</p>
+        <p class="iawarn">
+          ⚠️ Las respuestas de Gemini, Groq u OpenRouter no son 100% seguras: cualquier IA puede cometer
+          errores. Contrasta lo importante con AEOL, la DGT o tu profesor.
+        </p>
+
+        <h3 class="ajsec">📤 Al subir fallos</h3>
+        <label class="switch">
+          <input type="checkbox" data-aj="omitirRepes" />
+          <span></span>
+          <div>
+            <b>No avisar de los repetidos</b>
+            <small>
+              Las capturas que ya tenías se descartan sin mensaje; solo verás cuántas se omitieron.
+            </small>
+          </div>
+        </label>
+        <label class="switch">
+          <input type="checkbox" data-aj="autoIA" />
+          <span></span>
+          <div>
+            <b>Analizar con Gemini al subir</b>
+            <small>
+              Si lo apagas, se guardan sin IA (ahorras cuota) y las completas cuando quieras con “✨ Completar
+              con IA”.
+            </small>
+          </div>
+        </label>
+        <label class="switch">
+          <input type="checkbox" data-aj="contrastar" />
+          <span></span>
+          <div>
+            <b>Contrastar con reglas DGT y Wikipedia</b>
+            <small>Más fiable pero tarda unos segundos más por imagen.</small>
+          </div>
+        </label>
+
+        <h3 class="ajsec">🔔 Avisos</h3>
+        <label class="switch">
+          <input type="checkbox" data-aj="sonido" />
+          <span></span>
+          <div>
+            <b>Sonido al terminar</b>
+            <small>Pitido corto cuando acaba de analizar si estás en otra pestaña.</small>
+          </div>
+        </label>
+        <label class="switch">
+          <input type="checkbox" data-aj="avisoCuota" />
+          <span></span>
+          <div>
+            <b>Avisar cuando la cuota se acabe</b>
+            <small>Mensaje cuando te queden pocas consultas de Gemini.</small>
+          </div>
+        </label>
+        <button class="btn" id="btnAvisos">🔔 Activar avisos del sistema</button>
+
+        <h3 class="ajsec">✍️ Practicar</h3>
+        <label class="switch">
+          <input type="checkbox" data-aj="autoSig" />
+          <span></span>
+          <div>
+            <b>Pasar sola a la siguiente al acertar</b>
+            <small>Si aciertas, salta a la siguiente pregunta en un segundo.</small>
+          </div>
+        </label>
+        <label class="switch">
+          <input type="checkbox" data-aj="imagenesReales" />
+          <span></span>
+          <div>
+            <b>Imágenes realistas con IA en el chat</b>
+            <small>
+              Usa el modelo de imágenes de Google (Nano Banana). Necesita tener la facturación activada en
+              Google; si tu cuenta es gratuita, la app hace un dibujo esquemático en su lugar.
+            </small>
+          </div>
+        </label>
+        <label class="switch">
+          <input type="checkbox" data-aj="figuras" />
+          <span></span>
+          <div>
+            <b>Mostrar la imagen de la pregunta</b>
+            <small>Señales, situaciones y fotos de la vía (sin enseñar la respuesta).</small>
+          </div>
+        </label>
+        <button class="btn" id="borrarProgreso">🔄 Empezar la práctica de cero</button>
+
+        <h3 class="ajsec">🖥️ Pantalla</h3>
+        <label class="switch">
+          <input type="checkbox" data-aj="imgMin" />
+          <span></span>
+          <div>
+            <b>Imágenes minimizadas</b>
+            <small>
+              Las imágenes de internet y las generadas en los chats salen recogidas; ábrelas con “▸ Ver”. Las
+              capturas de tus fallos y su imagen al practicar se ven siempre.
+            </small>
+          </div>
+        </label>
+        <b style="font-size: 14.5px; margin-bottom: -6px">🔤 Tamaño del texto</b>
+        <div class="seg" id="ajZoom">
+          <button data-z="1">Normal</button>
+          <button data-z="1.12">Grande</button>
+          <button data-z="1.25">Muy grande</button>
+        </div>
+
+        <h3 class="ajsec">💾 Tus datos</h3>
+        <button class="btn primary" id="exportar">⇄ Pasar a otro dispositivo / copia de seguridad</button>
+        <label class="btn" style="text-align: center; cursor: pointer">
+          📥 Importar un archivo
+          <input type="file" id="importar" accept="application/json,.json,text/plain" hidden />
+        </label>
+        <small id="infoCopia" style="color: var(--muted); font-size: 12.5px; margin-top: -6px"></small>
+        <label class="switch">
+          <input type="checkbox" data-aj="recordarCopia" />
+          <span></span>
+          <div>
+            <b>Recordarme hacer copia cada semana</b>
+            <small>
+              Muy recomendable en el iPhone: si se borran los datos del navegador o de Koder, se pierden.
+            </small>
+          </div>
+        </label>
+        <button class="btn" data-arr="todo" id="btnRecargar">
+          🔄 Recargar los fallos sin terminar o con error
+        </button>
+        <button class="btn" id="revisarNormativa">⚖️ Revisar fallos afectados por la normativa 2026</button>
+        <button class="btn danger" id="borrarTodo">Borrar todos los fallos</button>
+        <div class="help">
+          <b>📱 Usarla como app en el iPhone:</b>
+          abre la página en Safari → botón Compartir →
+          <b>Añadir a pantalla de inicio</b>
+          . Tus fallos se guardan solo en ese dispositivo; haz una copia de seguridad de vez en cuando.
+          <br />
+          <br />
+          <b>🌐 Sin cuota de Gemini:</b>
+          la app lee el texto de la imagen, te muestra las reglas de la DGT relacionadas, información de
+          Wikipedia y enlaces para buscar la respuesta. Cuando vuelve la cuota (sobre las 9:00), completa esos
+          fallos con IA automáticamente.
+        </div>
+      </div>
+    </dialog>
+
+    <div id="detalle">
+      <div class="dwrap">
+        <div class="dbar">
+          <button class="back" id="dcerrar">‹ Volver</button>
+          <span class="pos" id="dpos"></span>
+          <button class="icon-btn" id="dprev" title="Anterior">‹</button>
+          <button class="icon-btn" id="dnext" title="Siguiente">›</button>
+        </div>
+        <div class="dscroll" id="dbody"></div>
+      </div>
+    </div>
+    <input type="file" id="fileReemplazo" accept="image/*" hidden />
+    <div id="lb"><img alt="" /></div>
+    <div id="toast"></div>
+
+    <script src="js/senales.js"></script>
+    <script src="js/preguntas.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
