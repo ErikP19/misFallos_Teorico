@@ -10,7 +10,7 @@ No hace falta instalar nada, ni crear una cuenta, ni saber de ordenadores.
 
 Abre este enlace en el navegador de tu móvil o de tu ordenador:
 
-**https://TU-USUARIO.github.io/misFallos_Teorico/**
+**https://erikp19.github.io/misFallos_Teorico/**
 
 Ya está. La aplicación funciona directamente en el navegador.
 
