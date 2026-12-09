@@ -4309,3 +4309,27 @@ dialog::backdrop {
   background: var(--yellow);
   border-color: var(--yellow);
 }
+
+/* ---------- Pie de página ---------- */
+#pie {
+  margin-top: 28px;
+  padding: 16px 8px 4px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+#pie a {
+  color: var(--yellow);
+  font-weight: 600;
+  text-decoration: none;
+}
+#pie a:hover {
+  text-decoration: underline;
+}
+#enlaceRepo {
+  display: flex;
+  justify-content: center;
+  color: var(--txt);
+  text-decoration: none;
+}
